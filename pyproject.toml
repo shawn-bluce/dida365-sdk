@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dida365"
+version = "0.1.0"
+description = "Python SDK for the dida365 (TickTick) MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Hao Zhang", email = "hao.zhang@longbridge-inc.com" }]
+keywords = ["dida365", "ticktick", "mcp", "todo", "tasks", "sdk"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["requests>=2.28,<3"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27,<1"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "responses>=0.25",
+    "httpx>=0.27,<1",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/shawn-bluce/dida365-sdk"
+Repository = "https://github.com/shawn-bluce/dida365-sdk"
+Issues = "https://github.com/shawn-bluce/dida365-sdk/issues"
+Changelog = "https://github.com/shawn-bluce/dida365-sdk/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dida365"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"dida365/py.typed" = "dida365/py.typed"
+"dida365/client.pyi" = "dida365/client.pyi"
+"dida365/async_client.pyi" = "dida365/async_client.pyi"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/dida365",
+    "/tests",
+    "/examples",
+    "/scripts",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+asyncio_mode = "auto"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B", "N"]
+"scripts/**" = ["B", "N"]
+"dida365/types.py" = ["F401"]
+"dida365/*.pyi" = ["F401"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false

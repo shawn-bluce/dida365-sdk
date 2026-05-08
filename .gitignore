@@ -1,0 +1,30 @@
+# Build / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Bytecode + caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.env
+.venv/
+venv/
+
+# uv (library project: do not commit lockfile)
+uv.lock
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+.DS_Store
