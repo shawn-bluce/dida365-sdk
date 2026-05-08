@@ -1,7 +1,7 @@
 # dida365
 
-[![PyPI version](https://img.shields.io/pypi/v/dida365.svg)](https://pypi.org/project/dida365/)
-[![Python versions](https://img.shields.io/pypi/pyversions/dida365.svg)](https://pypi.org/project/dida365/)
+[![PyPI version](https://img.shields.io/pypi/v/dida365-sdk.svg)](https://pypi.org/project/dida365-sdk/)
+[![Python versions](https://img.shields.io/pypi/pyversions/dida365-sdk.svg)](https://pypi.org/project/dida365-sdk/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [滴答清单 / dida365](https://www.dida365.com)（TickTick）官方 [MCP 服务](https://help.dida365.com/articles/7438132116019216384) 的 Python SDK。把 32 个 MCP 工具包装成同名方法，同时提供同步与异步接口、完整类型标注、自动重试与凭据隔离。
@@ -15,9 +15,11 @@ A Python SDK for the official [dida365 / TickTick MCP server](https://help.dida3
 ### 安装
 
 ```bash
-pip install dida365            # 仅同步客户端
-pip install "dida365[async]"   # 同时安装 httpx，启用 AsyncClient
+pip install dida365-sdk            # 仅同步客户端
+pip install "dida365-sdk[async]"   # 同时安装 httpx，启用 AsyncClient
 ```
+
+> 安装名是 `dida365-sdk`，导入名仍是 `import dida365`。
 
 ### 获取 Token
 
@@ -156,9 +158,11 @@ uv publish                     # 上传到 PyPI（需配置 token）
 ### Install
 
 ```bash
-pip install dida365            # sync client only
-pip install "dida365[async]"   # also installs httpx for AsyncClient
+pip install dida365-sdk            # sync client only
+pip install "dida365-sdk[async]"   # also installs httpx for AsyncClient
 ```
+
+> The distribution name is `dida365-sdk`; the import name remains `import dida365`.
 
 ### Get a token
 
